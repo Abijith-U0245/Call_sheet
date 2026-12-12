@@ -1,0 +1,5 @@
+{
+  "name": "call-sheet",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}

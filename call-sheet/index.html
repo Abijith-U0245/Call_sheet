@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17181c">
+  <title>Call Sheet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top no-print">
+    <div class="stripes" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1>Call Sheet</h1>
+      <p>Where to be, and when.</p>
+    </div>
+  </header>
+
+  <nav id="tabs" class="no-print" aria-label="Sections">
+    <button type="button" data-view="day">Day</button>
+    <button type="button" data-view="scenes">Scenes <span id="scene-count" class="count"></span></button>
+    <button type="button" data-view="cast">Cast <span id="cast-count" class="count"></span></button>
+    <button type="button" data-view="sheet">Sheet</button>
+  </nav>
+
+  <main class="wrap">
+    <section id="day">
+      <form id="day-form" class="card">
+        <h2>Shoot day</h2>
+        <label>Production title <small>optional</small> <input name="title" maxlength="80" placeholder="e.g. Madurai Nights"></label>
+        <label>Date <input type="date" name="date"></label>
+        <label>Location <input name="location" maxlength="160" placeholder="e.g. Studio 2, Madurai"></label>
+        <label>General call time <input type="time" name="callTime"></label>
+        <label>Contact person <small>optional</small> <input name="contactName" maxlength="60" placeholder="e.g. Assistant director"></label>
+        <label>Contact phone <small>optional</small> <input type="tel" name="contactPhone" maxlength="20"></label>
+        <label>Notes <small>optional</small> <textarea name="notes" rows="3" maxlength="500" placeholder="Parking, costume, weather…"></textarea></label>
+      </form>
+      <button type="button" class="primary wide" data-go="scenes">Next: scenes</button>
+      <div class="extras">
+        <button type="button" id="sample" class="link">Try with sample data</button>
+        <button type="button" id="clear" class="link danger">Clear everything</button>
+      </div>
+    </section>
+
+    <section id="scenes" hidden>
+      <ul id="scene-list" class="items"></ul>
+      <form id="scene-form" class="card">
+        <h2>Add a scene</h2>
+        <div class="row">
+          <label>Scene no. <input name="number" maxlength="8" required></label>
+          <label>Time <input type="time" name="time" required></label>
+        </div>
+        <label>Short description <input name="description" maxlength="140" required></label>
+        <div class="buttons">
+          <button class="primary">Add scene</button>
+          <button type="button" class="cancel" hidden>Cancel</button>
+        </div>
+      </form>
+      <details class="card">
+        <summary>Paste a scene list</summary>
+        <p class="hint">One scene per line: number, description, time.</p>
+        <textarea id="paste" rows="5" aria-label="Scene list" placeholder="1 - Market chase - 7:30 AM&#10;2 | Tea shop talk | 11:00"></textarea>
+        <button type="button" id="import">Add these scenes</button>
+        <p id="import-result" role="status"></p>
+      </details>
+      <button type="button" class="wide" data-go="cast">Next: cast</button>
+    </section>
+
+    <section id="cast" hidden>
+      <ul id="cast-list" class="items"></ul>
+      <form id="cast-form" class="card">
+        <h2>Add a cast member</h2>
+        <label>Name <input name="name" maxlength="60" required></label>
+        <label>Character <input name="character" maxlength="60" required></label>
+        <label>Call time <small>empty = general call</small> <input type="time" name="time"></label>
+        <div class="buttons">
+          <button class="primary">Add cast member</button>
+          <button type="button" class="cancel" hidden>Cancel</button>
+        </div>
+      </form>
+      <button type="button" class="wide" data-go="sheet">View call sheet</button>
+    </section>
+
+    <section id="sheet" hidden>
+      <p id="notice" class="hint no-print"></p>
+      <article id="output"></article>
+      <div class="actions no-print">
+        <button type="button" id="share" class="primary">Share link</button>
+        <button type="button" id="copy-text">Copy as text</button>
+        <button type="button" id="print">Print / PDF</button>
+        <button type="button" id="copy-edit" hidden>Edit a copy</button>
+      </div>
+    </section>
+    <p id="toast" class="no-print" role="status"></p>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
